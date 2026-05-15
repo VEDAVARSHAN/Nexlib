@@ -1,7 +1,21 @@
-<<<<<<< HEAD
-# Nexlib-main
-a simple library book management system
-=======
 # Nexlib
-it is a simple library book management system
->>>>>>> c55fa55c40dd4fa674c513d21563bd23ddaa740e
+
+A simple Library Book Management System.
+
+## Features
+- Add Books
+- Issue Books
+- Return Books
+- Manage Library Records
+
+## Technologies Used
+- JavaScript
+- Node.js
+- SQLite Database
+
+## How to Run
+1. Install dependencies:
+   npm install
+
+2. Start the server:
+   node server.js
