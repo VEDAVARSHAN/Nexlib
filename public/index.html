@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexLib | Obsidian Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="books-bg.js" defer></script>
+</head>
+<body>
+    <canvas id="booksCanvas"></canvas>
+    
+    <div class="notification-container" id="notifContainer"></div>
+
+    <!-- LOGIN SCREEN -->
+    <section id="loginScreen" class="screen active">
+        <div class="glass-card login-box">
+            <i class="fa-solid fa-book-journal-whills logo-icon"></i>
+            <h1>NexLib</h1>
+            <p class="tagline">Secure Library Management Terminal</p>
+            <form id="loginForm">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="username" placeholder="Username" required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" placeholder="Password" required autocomplete="off">
+                </div>
+                <button type="submit" class="cyber-btn">Login System</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- DASHBOARD SCREEN -->
+    <section id="dashboardScreen" class="screen">
+        <h1 style="margin-bottom: 3rem; text-align: center;">Control Center</h1>
+        <div class="dashboard-grid">
+            <div class="dash-card" onclick="navTo('addBookScreen')">
+                <div class="dash-icon"><i class="fa-solid fa-folder-plus"></i></div>
+                <h3>Add Book</h3>
+                <p>Register new library assets</p>
+            </div>
+            <div class="dash-card" onclick="navTo('viewBooksScreen'); loadAllBooks();">
+                <div class="dash-icon"><i class="fa-solid fa-list-ul"></i></div>
+                <h3>View Books</h3>
+                <p>Browse internal database</p>
+            </div>
+            <div class="dash-card" onclick="navTo('viewIssuedScreen'); loadIssuedHistory();">
+                <div class="dash-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                <h3>Issued History</h3>
+                <p>Track student assignments</p>
+            </div>
+            <div class="dash-card" onclick="navTo('issueBookScreen')">
+                <div class="dash-icon"><i class="fa-solid fa-hand-holding-hand"></i></div>
+                <h3>Issue Book to Student</h3>
+                <p>Assign assets to students</p>
+            </div>
+            <div class="dash-card" onclick="navTo('returnBookScreen')">
+                <div class="dash-icon"><i class="fa-solid fa-rotate-left"></i></div>
+                <h3>Return Book</h3>
+                <p>Process asset recovery</p>
+            </div>
+        </div>
+        <button id="logoutBtn" class="cyber-btn sm alert" style="margin-top: 5rem;">Logout System</button>
+    </section>
+
+    <!-- ADD BOOK SCREEN -->
+    <section id="addBookScreen" class="screen">
+        <button class="back-btn" onclick="navTo('dashboardScreen')"><i class="fa-solid fa-arrow-left"></i> Return to Dashboard</button>
+        <div class="glass-card form-box">
+            <h2 class="section-title" style="margin-bottom: 2rem;">New Asset Entry</h2>
+            <form id="addBookForm">
+                <div class="input-group"><input type="text" id="add_bookId" placeholder="Book ID" required></div>
+                <div class="input-group"><input type="text" id="add_name" placeholder="Title" required></div>
+                <div class="input-group"><input type="text" id="add_author" placeholder="Author" required></div>
+                <div class="input-group"><input type="text" id="add_publisher" placeholder="Publisher"></div>
+                <div class="input-group"><input type="number" id="add_quantity" placeholder="Initial Quantity" required></div>
+                <button type="submit" class="cyber-btn">Confirm Transaction</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- VIEW BOOKS SCREEN -->
+    <section id="viewBooksScreen" class="screen">
+        <button class="back-btn" onclick="navTo('dashboardScreen')"><i class="fa-solid fa-arrow-left"></i> Return to Dashboard</button>
+        <div class="table-box">
+            <h2 class="section-title">Library Inventory</h2>
+            <div class="table-container">
+                <table class="cyber-table">
+                    <thead>
+                        <tr>
+                            <th>Book ID</th>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>Publisher</th>
+                            <th>Qty</th>
+                        </tr>
+                    </thead>
+                    <tbody id="viewBooksBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIEW ISSUED SCREEN -->
+    <section id="viewIssuedScreen" class="screen">
+        <button class="back-btn" onclick="navTo('dashboardScreen')"><i class="fa-solid fa-arrow-left"></i> Return to Dashboard</button>
+        <div class="table-box">
+            <h2 class="section-title">Assignment History</h2>
+            <div class="table-container">
+                <table class="cyber-table">
+                    <thead>
+                        <tr>
+                            <th>Book ID</th>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Issued Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="viewIssuedBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ISSUE BOOK SCREEN -->
+    <section id="issueBookScreen" class="screen">
+        <button class="back-btn" onclick="navTo('dashboardScreen')"><i class="fa-solid fa-arrow-left"></i> Return to Dashboard</button>
+        <div class="glass-card form-box">
+            <h2 class="section-title" style="margin-bottom: 2rem;">Issue Book to Student</h2>
+            <form id="issueBookForm">
+                <div class="input-group"><input type="text" id="issue_bookId" placeholder="Book ID" required></div>
+                <div class="input-group"><input type="text" id="issue_studentId" placeholder="Student ID" required></div>
+                <div class="input-group"><input type="text" id="issue_studentName" placeholder="Full Name" required></div>
+                <div class="input-group"><input type="date" id="issue_date" required></div>
+                <button type="submit" class="cyber-btn">Commit Assignment</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- RETURN BOOK SCREEN -->
+    <section id="returnBookScreen" class="screen">
+        <button class="back-btn" onclick="navTo('dashboardScreen')"><i class="fa-solid fa-arrow-left"></i> Return to Dashboard</button>
+        <div class="glass-card form-box">
+            <h2 class="section-title" style="margin-bottom: 2rem;">Return Recovery</h2>
+            <form id="returnBookForm">
+                <div class="input-group"><input type="text" id="return_bookId" placeholder="Book ID" required></div>
+                <div class="input-group"><input type="text" id="return_studentId" placeholder="Student ID" required></div>
+                <button type="submit" class="cyber-btn">Confirm Recovery</button>
+            </form>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>
